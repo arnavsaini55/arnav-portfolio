@@ -1,26 +1,837 @@
 @import "tailwindcss";
 
+/* ═══════════════════════════════════════════════════════════════
+   DESIGN TOKENS
+   ═══════════════════════════════════════════════════════════════ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* palette */
+  --bg:         #0c0c0f;
+  --text:       #f2f2f4;
+  --text-muted: #6b7280;
+  --accent:     #e85d3a;
+  --border:     rgba(255 255 255 / 0.07);
+  --surface:    #17171d;
+
+  /* phone dimensions — used by .phone-abs, .phones-anchor */
+  --phone-w: clamp(140px, 22vw, 260px);
+  --phone-h: calc(var(--phone-w) * 1220 / 600);
+
+  /* 3-D perspective depth — matches Apple ~1200 px */
+  --scene-perspective: 1200px;
+
+  /* typography */
+  --font-sans: var(--font-geist-sans), "Inter", system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), "JetBrains Mono", monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ═══════════════════════════════════════════════════════════════
+   BASE / RESET
+   ═══════════════════════════════════════════════════════════════ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+/* ═══════════════════════════════════════════════════════════════
+   HERO  (Welcome screen — Phase 0)
+   ═══════════════════════════════════════════════════════════════ */
+.hero-section {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* generous horizontal padding, collapses on mobile */
+  padding: 0 clamp(1.5rem, 8vw, 8rem);
+  overflow: hidden;
+  text-align: center;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 960px;
+}
+
+/* "MOBILE DEVELOPER · IOS & ANDROID" */
+.hero-eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: clamp(0.58rem, 1.1vw, 0.74rem);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: clamp(1rem, 2.5vh, 1.75rem);
+}
+
+/* "Hello, I'm Arnav — I build apps…" */
+.hero-title {
+  font-size: clamp(2.2rem, 7vw, 7rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  margin-bottom: clamp(1rem, 3vh, 1.75rem);
+}
+
+/* "Arnav" stays full white */
+.hero-name {
+  color: var(--text);
+}
+
+/* "— I build apps people carry…" is muted */
+.hero-title-muted {
+  color: var(--text-muted);
+}
+
+/* "Scroll down to see how." */
+.hero-sub {
+  font-size: clamp(0.9rem, 1.8vw, 1.1rem);
+  color: var(--text-muted);
+  letter-spacing: 0.01em;
+}
+
+/* Bottom scroll cue */
+.scroll-cue {
+  position: absolute;
+  bottom: clamp(1.5rem, 4vh, 2.5rem);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.scroll-cue-label {
+  font-family: var(--font-mono);
+  font-size: clamp(0.55rem, 0.9vw, 0.65rem);
+  letter-spacing: 0.22em;
+  color: var(--text-muted);
+}
+
+.scroll-cue-bar {
+  width: 1px;
+  height: clamp(36px, 7vh, 56px);
+  background: linear-gradient(to bottom, var(--text-muted) 0%, transparent 100%);
+  animation: barPulse 2s ease-in-out infinite;
+}
+
+@keyframes barPulse {
+  0%, 100% { opacity: 0.35; }
+  50%       { opacity: 1; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PHONE SCENE  (Phases 01 – 04)
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Outer section — tall enough to scroll through all 4 phases */
+.phone-scene-section {
+  position: relative;
+  height: 500vh;
+  background: var(--bg);
+}
+
+/* Sticky viewport — always 100 vh, overflow clips off-screen phones */
+.phone-scene-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  /* 3-D perspective so rotateY on phones reads correctly */
+  perspective: var(--scene-perspective);
+  perspective-origin: 50% 50%;
+}
+
+/* ── Phase text blocks (01 · ONE IDEA, etc.) ───────────────── */
+
+/* All four texts share the same absolute slot — only one is opaque */
+.phase-text {
+  position: absolute;
+  /* distance from top respects safe area on all breakpoints */
+  top: clamp(52px, 9vh, 112px);
+  left: 0;
+  right: 0;
+  text-align: center;
+  padding: 0 clamp(1rem, 6vw, 3rem);
+  pointer-events: none;
+  /* stacks above the phone stage */
+  z-index: 10;
+}
+
+/* "01 · ONE IDEA" */
+.phase-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: clamp(0.56rem, 0.95vw, 0.7rem);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: clamp(0.4rem, 1vh, 0.65rem);
+}
+
+/* "Every product starts as a single screen." */
+.phase-heading {
+  font-size: clamp(1.5rem, 4.2vw, 3.75rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  white-space: pre-line;
+  /* prevent layout shift when spring overshoots */
+  will-change: transform, opacity;
+}
+
+/* ── Ambient radial glow ────────────────────────────────────── */
+.scene-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 70% 55% at 50% 62%,
+    rgba(232, 93, 58, 0.18) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Scroll progress hairline (Apple-style) ─────────────────── */
+.scroll-progress-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: var(--accent);
+  transform-origin: left center;
+  z-index: 20;
+  opacity: 0.55;
+}
+
+/* ── Phone stage ────────────────────────────────────────────── */
+
+/* Full-bleed container that centres the anchor point */
+.phone-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+/*
+ * Zero-size anchor. Both phones are positioned absolute from here,
+ * so their natural (x=0) position IS the visual centre of the screen.
+ * Framer-motion x transforms spread them left/right symmetrically.
+ */
+.phones-anchor {
+  position: relative;
+  width: 0;
+  height: 0;
+}
+
+/* Individual phone shell */
+.phone-abs {
+  position: absolute;
+  width: var(--phone-w);
+  height: var(--phone-h);
+  /* offset so the phone centre aligns with the anchor point */
+  left: calc(var(--phone-w) / -2);
+  top: calc(var(--phone-h) / -2);
+  will-change: transform, opacity;
+  /* Smooth shadow that deepens as phone comes closer */
+  filter: drop-shadow(0 32px 64px rgba(0, 0, 0, 0.55));
+  transform-style: preserve-3d;
+}
+
+/* ── Phone frame container ──────────────────────────────────── */
+.phone-frame {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  background-color: #0f1013;   /* dark fill matching the bezel */
+  border-radius: 12%;          /* coarse rounding; SVG corners do the visual rounding */
+  overflow: hidden;
+}
+
+/* ── App open screen (inside iOS phone bezel) ─────────── */
+.app-open-screen {
+  position: absolute;
+  inset: 2.8% 3% 2.8%;
+  border-radius: 9%;
+  background: linear-gradient(135deg, #13131a 0%, #08080c 100%);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform-origin: top center;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
+}
+
+/* iOS Status Bar Mockup */
+.app-status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(0.55rem, 1.4vw, 0.8rem) clamp(0.4rem, 1vw, 0.7rem) clamp(0.1rem, 0.3vw, 0.2rem);
+  font-size: clamp(0.32rem, 0.65vw, 0.44rem);
+  font-family: var(--font-sans);
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  z-index: 10;
+}
+.app-status-bar.dark-text {
+  color: rgba(0, 0, 0, 0.6);
+}
+.status-icons {
+  display: flex;
+  gap: 0.15rem;
+  font-size: clamp(0.28rem, 0.55vw, 0.38rem);
+  opacity: 0.7;
+}
+
+/* ── Home screen (Phase 03 setup) ── */
+.iphone-home-screen {
+  position: absolute;
+  inset: 2.8% 3% 2.8%;
+  border-radius: 9%;
+  background: #0f0f13;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-bottom: clamp(1rem, 3.5vh, 2rem);
+  overflow: hidden;
+}
+
+.home-screen-header {
+  display: flex;
+  justify-content: space-between;
+  padding: clamp(0.55rem, 1.4vw, 0.8rem) clamp(0.5rem, 1.2vw, 0.8rem) clamp(0.1rem, 0.3vw, 0.2rem);
+  font-size: clamp(0.32rem, 0.6vw, 0.45rem);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.app-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(0.5rem, 1.5vw, 1.25rem);
+  padding: 0 clamp(0.6rem, 1.8vw, 1.5rem);
+  margin-top: clamp(0.8rem, 2.5vh, 2rem);
+  flex-grow: 1;
+  align-content: flex-start;
+}
+
+.mock-app-icon {
+  aspect-ratio: 1;
+  border-radius: 20%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.mock-app-icon.gray-icon {
+  background: #202026;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.mock-app-icon.primary-app-icon {
+  background: var(--accent);
+  box-shadow: 0 4px 14px rgba(232, 93, 58, 0.4);
+}
+
+.mock-app-icon .app-icon-symbol {
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: clamp(0.6rem, 1.5vw, 1.1rem);
+  color: #fff;
+}
+
+/* Virtual Tap Indicator */
+.tap-pointer-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.tap-pointer-dot {
+  width: clamp(16px, 3.5vw, 32px);
+  height: clamp(16px, 3.5vw, 32px);
+  background: rgba(232, 93, 58, 0.35);
+  border: 1.5px solid #e85d3a;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 10px rgba(232, 93, 58, 0.4);
+}
+
+.tap-ripple {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: clamp(24px, 5.5vw, 50px);
+  height: clamp(24px, 5.5vw, 50px);
+  border: 2px solid #e85d3a;
+  border-radius: 50%;
+  transform-origin: center center;
+  transform: translate(-50%, -50%);
+}
+
+/* ── Newspaper App opened (Phase 04) ── */
+.newspaper-screen {
+  background: #fbf8f3;
+  color: #1a1a1c;
+  border: 1px solid #d3cbbd;
+  box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.08);
+}
+
+.newspaper-paper {
+  flex: 1;
+  overflow-y: auto;
+  padding: clamp(0.3rem, 0.9vw, 0.75rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.4rem, 1.2vw, 0.9rem);
+  font-family: "Georgia", "Times New Roman", serif;
+  scrollbar-width: thin;
+}
+
+.newspaper-paper::-webkit-scrollbar-thumb {
+  background: #c3b8a6;
+}
+
+.newspaper-header {
+  text-align: center;
+  border-bottom: 2.5px double #1a1a1c;
+  border-top: 1px solid #1a1a1c;
+  padding: clamp(0.2rem, 0.6vw, 0.4rem) 0;
+  margin-top: 0.15rem;
+}
+
+.newspaper-meta-top, .newspaper-meta-bottom {
+  display: flex;
+  justify-content: space-between;
+  font-size: clamp(0.26rem, 0.5vw, 0.35rem);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #5a5751;
+  text-transform: uppercase;
+}
+
+.newspaper-meta-bottom {
+  border-top: 1px solid #1a1a1c;
+  padding-top: clamp(0.1rem, 0.25vw, 0.15rem);
+  margin-top: clamp(0.1rem, 0.25vw, 0.15rem);
+}
+
+.newspaper-title {
+  font-family: "Georgia", serif;
+  font-size: clamp(0.68rem, 1.5vw, 1.35rem);
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: #1a1a1c;
+  margin: clamp(0.1rem, 0.3vw, 0.25rem) 0;
+  line-height: 1;
+}
+
+.newspaper-article {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.article-title {
+  font-size: clamp(0.45rem, 0.9vw, 0.75rem);
+  font-weight: 800;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: #1a1a1c;
+  text-align: left;
+}
+
+.article-subtitle {
+  font-size: clamp(0.32rem, 0.65vw, 0.44rem);
+  font-style: italic;
+  line-height: 1.25;
+  color: #4a4741;
+}
+
+.article-divider {
+  height: 1px;
+  background: #1a1a1c;
+  margin: 0.05rem 0;
+}
+
+.article-body-columns {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.2rem, 0.6vw, 0.4rem);
+}
+
+.article-paragraph {
+  font-size: clamp(0.34rem, 0.7vw, 0.48rem);
+  line-height: 1.35;
+  text-align: justify;
+  color: #2b2824;
+}
+
+.drop-cap {
+  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+  font-weight: 900;
+  float: left;
+  line-height: 0.85;
+  margin-right: 0.06rem;
+  margin-top: 0.05rem;
+  color: #1a1a1c;
+}
+
+.section-divider {
+  border-top: 1.5px solid #1a1a1c;
+  margin: 0.1rem 0;
+}
+
+.newspaper-section-title {
+  font-size: clamp(0.36rem, 0.7vw, 0.5rem);
+  font-weight: 700;
+  font-family: var(--font-sans);
+  letter-spacing: 0.08em;
+  text-align: center;
+  background: #1a1a1c;
+  color: #fbf8f3;
+  padding: 0.05rem 0;
+  text-transform: uppercase;
+}
+
+.newspaper-works-grid {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.35rem, 0.9vw, 0.65rem);
+}
+
+.newspaper-work-card {
+  border: 1px solid #1a1a1c;
+  padding: clamp(0.25rem, 0.6vw, 0.5rem);
+  background: #fffdf9;
+  box-shadow: 2px 2px 0px #1a1a1c;
+}
+
+.work-card-header {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-sans);
+  font-size: clamp(0.24rem, 0.5vw, 0.32rem);
+  font-weight: 700;
+  color: #8c887f;
+  margin-bottom: 0.15rem;
+}
+
+.work-bullet {
+  color: #1a1a1c;
+}
+
+.work-card-title {
+  font-size: clamp(0.38rem, 0.8vw, 0.56rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  color: #1a1a1c;
+  margin-bottom: 0.15rem;
+}
+
+.work-card-description {
+  font-size: clamp(0.32rem, 0.65vw, 0.44rem);
+  line-height: 1.35;
+  color: #3b3834;
+  margin-bottom: 0.2rem;
+  text-align: justify;
+}
+
+.work-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem;
+}
+
+.work-card-tags span {
+  font-family: var(--font-sans);
+  font-size: clamp(0.22rem, 0.45vw, 0.3rem);
+  font-weight: 700;
+  background: #1a1a1c;
+  color: #fbf8f3;
+  padding: 0.02rem 0.2rem;
+  border-radius: 2px;
+}
+
+.newspaper-footer {
+  text-align: center;
+  border-top: 1px solid #1a1a1c;
+  padding-top: clamp(0.25rem, 0.7vw, 0.5rem);
+  margin-top: 0.2rem;
+}
+
+.editorial-seal {
+  font-size: clamp(0.28rem, 0.55vw, 0.38rem);
+  font-weight: 700;
+  font-family: var(--font-sans);
+  letter-spacing: 0.05em;
+  color: #1a1a1c;
+}
+
+.editorial-note {
+  font-size: clamp(0.26rem, 0.5vw, 0.34rem);
+  font-style: italic;
+  color: #5a5751;
+  margin-top: 0.1rem;
+}
+
+
+/* ── Phase 03: app icon badge ──────────────────────────────── */
+.app-icon-badge {
+  position: absolute;
+  /* float over the gap between the two phones */
+  width: clamp(42px, 7.5vw, 68px);
+  height: clamp(42px, 7.5vw, 68px);
+  /* centred on the anchor (offset by half its own size) */
+  top:  calc(clamp(42px, 7.5vw, 68px) / -2);
+  left: calc(clamp(42px, 7.5vw, 68px) / -2);
+  border-radius: 22%;
+  background: var(--accent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1rem;
+  box-shadow: 0 8px 32px rgba(232 93 58 / 0.5);
+  will-change: transform;
+}
+
+.badge-code {
+  font-family: var(--font-mono);
+  font-weight: 900;
+  font-size: clamp(0.85rem, 2.2vw, 1.35rem);
+  color: rgba(0 0 0 / 0.65);
+  line-height: 1;
+}
+
+.badge-name {
+  font-size: clamp(0.28rem, 0.55vw, 0.36rem);
+  letter-spacing: 0.06em;
+  color: rgba(0 0 0 / 0.5);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   WORK + CTA  (Phase 5 — below the scroll animation)
+   ═══════════════════════════════════════════════════════════════ */
+.work-section {
+  position: relative;
+  padding: clamp(5rem, 12vh, 10rem) clamp(1.5rem, 8vw, 7rem);
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.work-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.work-header { margin-bottom: clamp(2rem, 5vh, 3.5rem); }
+
+.work-eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: clamp(0.58rem, 1vw, 0.72rem);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.7rem;
+}
+
+.work-title {
+  font-size: clamp(2rem, 4.5vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+/* Project cards */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 1.25rem;
+  margin-bottom: clamp(4rem, 10vh, 6rem);
+}
+
+.project-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.875rem;
+  overflow: hidden;
+  transition: border-color 0.25s;
+  cursor: pointer;
+}
+
+.project-card:hover { border-color: rgba(232 93 58 / 0.35); }
+
+.card-strip { height: 3px; }
+
+.card-body { padding: clamp(1.25rem, 3vw, 1.75rem); }
+
+.card-title {
+  font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.6rem;
+}
+
+.card-desc {
+  font-size: clamp(0.825rem, 1.4vw, 0.9rem);
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-bottom: 1.25rem;
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tag {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 0.2em 0.65em;
+  border-radius: 999px;
+  border: 1px solid;
+  background: transparent;
+}
+
+/* CTA block */
+.cta-block {
+  border-top: 1px solid var(--border);
+  padding-top: clamp(3rem, 7vh, 5rem);
+  text-align: center;
+}
+
+.cta-heading {
+  font-size: clamp(1.8rem, 4.5vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  margin-bottom: 1rem;
+}
+
+.cta-sub {
+  font-size: clamp(0.875rem, 1.6vw, 1rem);
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 1.75rem;
+}
+
+/* Shared button styles */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.7rem 1.6rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: opacity 0.2s, transform 0.2s;
+  white-space: nowrap;
+}
+.btn-primary:hover { opacity: 0.85; transform: translateY(-2px); }
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.7rem 1.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: border-color 0.2s, color 0.2s;
+  background: transparent;
+  white-space: nowrap;
+}
+.btn-ghost:hover { border-color: var(--accent); color: var(--text); }
+
+.social-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.social-link {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.social-link:hover { color: var(--accent); }
+.social-sep { color: var(--border); }
+
+/* ═══════════════════════════════════════════════════════════════
+   RESPONSIVE OVERRIDES
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Tablet-ish: scale the phase headings down slightly */
+@media (max-width: 768px) {
+  .phase-heading {
+    font-size: clamp(1.3rem, 6.5vw, 2.2rem);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Small phones: tighten hero heading */
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: clamp(1.75rem, 10vw, 2.6rem);
+  }
+  .hero-section {
+    padding: 0 1.25rem;
+  }
 }
