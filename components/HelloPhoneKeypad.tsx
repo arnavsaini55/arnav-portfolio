@@ -21,6 +21,8 @@ type HelloPhoneKeypadProps = {
   display: string;
   displayKey: string;
   callHref: string;
+  onCopy?: () => void;
+  showCopied?: boolean;
   compact?: boolean;
 };
 
@@ -28,6 +30,8 @@ export default function HelloPhoneKeypad({
   display,
   displayKey,
   callHref,
+  onCopy,
+  showCopied,
   compact = false,
 }: HelloPhoneKeypadProps) {
   const isEmail = display.includes("@");
@@ -39,7 +43,14 @@ export default function HelloPhoneKeypad({
         <span className="hello-keypad-status-icons">📶 🔋</span>
       </div>
 
-      <div className={`hello-keypad-display${isEmail ? " hello-keypad-display--email" : ""}`}>
+      {/* Tappable display — copies on tap */}
+      <button
+        type="button"
+        className={`hello-keypad-display hello-keypad-display--btn${isEmail ? " hello-keypad-display--email" : ""}`}
+        onClick={onCopy}
+        title="Tap to copy"
+        aria-label={`Tap to copy ${isEmail ? "email" : "number"}`}
+      >
         <AnimatePresence mode="wait">
           <motion.span
             key={displayKey}
@@ -52,7 +63,20 @@ export default function HelloPhoneKeypad({
             {display}
           </motion.span>
         </AnimatePresence>
-      </div>
+        <AnimatePresence>
+          {showCopied && (
+            <motion.span
+              className="hello-keypad-copied-badge"
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.8 }}
+              transition={{ type: "spring", stiffness: 300, damping: 22 }}
+            >
+              ✓
+            </motion.span>
+          )}
+        </AnimatePresence>
+      </button>
 
       <div className="hello-keypad-grid">
         {KEYPAD_KEYS.map((key) => (
@@ -64,17 +88,57 @@ export default function HelloPhoneKeypad({
       </div>
 
       <div className="hello-keypad-actions">
-        <a href={callHref} className="hello-keypad-call" aria-label={isEmail ? "Send email" : "Call"}>
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-            <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.36 11.36 0 003.58.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.58 1 1 0 01-.25 1.01l-2.2 2.2z" />
-          </svg>
+        {/* Call / Mail button — directly routes */}
+        <a
+          href={callHref}
+          className={`hello-keypad-call${isEmail ? " hello-keypad-call--email" : ""}`}
+          aria-label={isEmail ? "Send email" : "Call"}
+        >
+          {isEmail ? (
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+              <path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 2l-8 5-8-5h16zm0 12H4V8l8 5 8-5v10z"/>
+            </svg>
+          ) : (
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+              <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.36 11.36 0 003.58.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.58 1 1 0 01-.25 1.01l-2.2 2.2z" />
+            </svg>
+          )}
         </a>
-        <span className="hello-keypad-backspace" aria-hidden>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M21 5H9.5a2 2 0 00-1.7 1L3 12l4.8 6a2 2 0 001.7 1H21a1 1 0 001-1V6a1 1 0 00-1-1z" />
-            <path d="M18 9l-6 6M12 9l6 6" strokeLinecap="round" />
-          </svg>
-        </span>
+        {/* Copy button */}
+        <button
+          type="button"
+          className="hello-keypad-copy-btn"
+          onClick={onCopy}
+          aria-label="Copy to clipboard"
+          title="Copy"
+        >
+          <AnimatePresence mode="wait">
+            {showCopied ? (
+              <motion.svg
+                key="check"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"
+                initial={{ scale: 0.7, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                exit={{ scale: 0.7, opacity: 0 }}
+                transition={{ type: "spring", stiffness: 300, damping: 20 }}
+              >
+                <polyline points="20 6 9 17 4 12" strokeLinecap="round" strokeLinejoin="round"/>
+              </motion.svg>
+            ) : (
+              <motion.svg
+                key="copy"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
+                initial={{ scale: 0.7, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                exit={{ scale: 0.7, opacity: 0 }}
+                transition={{ type: "spring", stiffness: 300, damping: 20 }}
+              >
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" strokeLinecap="round"/>
+              </motion.svg>
+            )}
+          </AnimatePresence>
+        </button>
       </div>
 
       <div className="hello-keypad-tabs">

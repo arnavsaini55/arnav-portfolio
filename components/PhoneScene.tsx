@@ -77,10 +77,6 @@ export default function PhoneScene() {
   const phoneScrollRef = useRef<HTMLDivElement>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  // Icon context menu state
-  type IconMenu = "a-icon" | "sotrue-icon" | null;
-  const [activeIconMenu, setActiveIconMenu] = useState<IconMenu>(null);
-
   // Modal types
   type ModalType = "about" | null;
   const [openModal, setOpenModal] = useState<ModalType>(null);
@@ -95,7 +91,6 @@ export default function PhoneScene() {
 
   const openSoTrueInPhone = useCallback(() => {
     setIsSoTrueAppOpen(true);
-    setActiveIconMenu(null);
   }, []);
 
   const closeSoTrueApp = useCallback(() => {
@@ -106,20 +101,11 @@ export default function PhoneScene() {
 
   const closeAllModals = useCallback(() => {
     setOpenModal(null);
-    setActiveIconMenu(null);
     setIsSoTrueAppOpen(false);
     setSoTrueSlide(null);
     setIsLandscapeActive(false);
     setIsLandscapeAnimating(false);
   }, []);
-
-  // Close context menu on outside click
-  useEffect(() => {
-    if (!activeIconMenu) return;
-    const handler = () => setActiveIconMenu(null);
-    window.addEventListener("click", handler);
-    return () => window.removeEventListener("click", handler);
-  }, [activeIconMenu]);
 
   const { scrollYProgress: sp } = useScroll({
     target: ref,
@@ -384,61 +370,32 @@ export default function PhoneScene() {
                     <div className="mock-app-icon gray-icon" />
                     <div className="mock-app-icon gray-icon" />
 
-                    {/* ── "A" Arnav Icon ── */}
-                    <div
+                    {/* ── "A" Arnav Icon — tap to open About Me ── */}
+                    <motion.div
                       className="mock-app-icon-wrapper"
+                      whileTap={{ scale: 0.88 }}
                       onClick={(e) => {
                         e.stopPropagation();
-                        setActiveIconMenu(activeIconMenu === "a-icon" ? null : "a-icon");
+                        setIsLandscapeAnimating(true);
+                        setTimeout(() => setIsLandscapeActive(true), 800);
                       }}
+                      style={{ cursor: "pointer" }}
                     >
                       <div className="mock-app-icon arnav-icon">
                         <span className="arnav-icon-letter">A</span>
                       </div>
                       <span className="app-icon-label">Arnav</span>
-                      <AnimatePresence>
-                        {activeIconMenu === "a-icon" && (
-                          <motion.div
-                            className="icon-context-menu"
-                            initial={{ opacity: 0, scale: 0.85, y: 6 }}
-                            animate={{ opacity: 1, scale: 1, y: 0 }}
-                            exit={{ opacity: 0, scale: 0.85, y: 6 }}
-                            transition={{ type: "spring", stiffness: 300, damping: 24 }}
-                            onClick={(e) => e.stopPropagation()}
-                          >
-                            <button
-                              className="icon-ctx-btn"
-                              onClick={() => {
-                                setIsLandscapeAnimating(true);
-                                setActiveIconMenu(null);
-                                setTimeout(() => {
-                                  setIsLandscapeActive(true);
-                                }, 800);
-                              }}
-                            >
-                              <span className="icon-ctx-emoji">👤</span>
-                              About Me
-                            </button>
-                            <div className="icon-ctx-divider" />
-                            <button
-                              className="icon-ctx-btn"
-                              onClick={openSoTrueInPhone}
-                            >
-                              <span className="icon-ctx-emoji">🎬</span>
-                              SoTrue
-                            </button>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </div>
+                    </motion.div>
 
-                    {/* ── SoTrue App Icon (Animated Tap) ── */}
-                    <div
+                    {/* ── SoTrue App Icon — tap to open app ── */}
+                    <motion.div
                       className="mock-app-icon-wrapper"
+                      whileTap={{ scale: 0.88 }}
                       onClick={(e) => {
                         e.stopPropagation();
-                        setActiveIconMenu(activeIconMenu === "sotrue-icon" ? null : "sotrue-icon");
+                        openSoTrueInPhone();
                       }}
+                      style={{ cursor: "pointer" }}
                     >
                       <div className="mock-app-icon primary-app-icon">
                         <img
@@ -448,41 +405,7 @@ export default function PhoneScene() {
                         />
                       </div>
                       <span className="app-icon-label">sotrue</span>
-                      <AnimatePresence>
-                        {activeIconMenu === "sotrue-icon" && (
-                          <motion.div
-                            className="icon-context-menu"
-                            initial={{ opacity: 0, scale: 0.85, y: 6 }}
-                            animate={{ opacity: 1, scale: 1, y: 0 }}
-                            exit={{ opacity: 0, scale: 0.85, y: 6 }}
-                            transition={{ type: "spring", stiffness: 300, damping: 24 }}
-                            onClick={(e) => e.stopPropagation()}
-                          >
-                            <button
-                              className="icon-ctx-btn"
-                              onClick={() => {
-                                setIsLandscapeAnimating(true);
-                                setActiveIconMenu(null);
-                                setTimeout(() => {
-                                  setIsLandscapeActive(true);
-                                }, 800);
-                              }}
-                            >
-                              <span className="icon-ctx-emoji">👤</span>
-                              About Me
-                            </button>
-                            <div className="icon-ctx-divider" />
-                            <button
-                              className="icon-ctx-btn"
-                              onClick={openSoTrueInPhone}
-                            >
-                              <span className="icon-ctx-emoji">🎬</span>
-                              SoTrue
-                            </button>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </div>
+                    </motion.div>
 
                     <div className="mock-app-icon gray-icon" />
                     <div className="mock-app-icon gray-icon" />
@@ -595,14 +518,14 @@ export default function PhoneScene() {
 
           </div>{/* /phones-anchor */}
 
-          {!isSoTrueAppOpen && !activeIconMenu && (
+          {!isSoTrueAppOpen && (
             <motion.div
               className="home-chalk-hints"
               style={{ opacity: homeChalkOpacity }}
               aria-hidden
             >
               <div className="home-chalk-hint home-chalk-hint--arnav">
-                <ChalkHint text="Tap A to know me" side="left" />
+                <ChalkHint text="Tap to know me" side="left" />
               </div>
               <div className="home-chalk-hint home-chalk-hint--sotrue">
                 <ChalkHint text="Tap to see what I've built" side="right" />

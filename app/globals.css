@@ -1004,6 +1004,31 @@ body {
   justify-content: center;
   padding: 0.35em 0.5em 0.5em;
   text-align: center;
+  position: relative;
+}
+
+.hello-keypad-display--btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  border-radius: 0.4em;
+  transition: background 0.2s;
+}
+
+.hello-keypad-display--btn:active {
+  background: rgba(255,255,255,0.07);
+}
+
+.hello-keypad-copied-badge {
+  position: absolute;
+  right: 0.4em;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #34c759;
+  font-size: clamp(0.4rem, 0.8vw, 0.6rem);
+  font-weight: 700;
+  line-height: 1;
 }
 
 .hello-keypad-display-text {
@@ -1077,6 +1102,10 @@ body {
   transition: transform 0.2s, filter 0.2s;
 }
 
+.hello-keypad-call--email {
+  background: #0a84ff;
+}
+
 .hello-keypad-call svg {
   width: 48%;
   height: 48%;
@@ -1085,6 +1114,38 @@ body {
 .hello-keypad-call:hover {
   transform: scale(1.06);
   filter: brightness(1.08);
+}
+
+/* Copy button in keypad actions row */
+.hello-keypad-copy-btn {
+  width: clamp(1.1rem, 2.2vw, 1.6rem);
+  height: clamp(1.1rem, 2.2vw, 1.6rem);
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 50%;
+  color: rgba(255,255,255,0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s, color 0.2s;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.hello-keypad-copy-btn:hover {
+  background: rgba(255,255,255,0.18);
+  color: #fff;
+  transform: scale(1.06);
+}
+
+.hello-keypad-copy-btn:active {
+  transform: scale(0.93);
+}
+
+.hello-keypad-copy-btn svg {
+  width: 52%;
+  height: 52%;
 }
 
 .hello-keypad-backspace {
@@ -1127,6 +1188,33 @@ body {
 
 .hello-keypad-tab--active {
   color: #0a84ff;
+}
+
+/* Copy toast that floats above the phones pair */
+.hello-copy-toast {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  justify-content: center;
+  margin: 0.6rem auto 0;
+  background: rgba(30, 30, 35, 0.92);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 999px;
+  padding: 0.35em 1em;
+  font-size: clamp(0.65rem, 1.2vw, 0.8rem);
+  font-weight: 600;
+  color: #34c759;
+  width: fit-content;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hello-copy-toast-icon {
+  width: 0.9em;
+  height: 0.9em;
+  stroke: #34c759;
+  flex-shrink: 0;
 }
 
 @media (max-width: 640px) {
