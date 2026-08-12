@@ -684,6 +684,125 @@ body {
   color: var(--text);
 }
 
+.work-experience-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: clamp(1.25rem, 3vh, 2rem);
+  padding-top: clamp(1.25rem, 3vh, 2rem);
+  border-top: 1px solid var(--border);
+}
+
+.experience-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--experience-accent, var(--accent));
+  border-radius: 0.875rem;
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  transition: border-color 0.25s;
+}
+
+.experience-card:hover {
+  border-color: rgba(232 93 58 / 0.35);
+  border-left-color: var(--experience-accent, var(--accent));
+}
+
+.experience-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.experience-title {
+  font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.35rem;
+}
+
+.experience-meta {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.experience-period {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding-top: 0.2em;
+}
+
+.experience-bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+
+.experience-bullets li {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.experience-bullets li::marker {
+  color: var(--experience-accent, var(--accent));
+}
+
+.tech-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-top: clamp(1.25rem, 3vh, 2rem);
+  padding-top: clamp(1.25rem, 3vh, 2rem);
+  border-top: 1px solid var(--border);
+}
+
+.tech-stack-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.5rem 1rem;
+}
+
+.tech-stack-label {
+  flex: 0 0 5.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding-top: 0.25em;
+}
+
+.tech-stack-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.tech-tag {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  padding: 0.22em 0.7em;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  background: rgba(255 255 255 / 0.02);
+}
+
 /* Project cards */
 .project-grid {
   display: grid;
@@ -778,6 +897,9 @@ body {
   font-weight: 600;
   font-size: 0.95rem;
   text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
   transition: opacity 0.2s, transform 0.2s;
   white-space: nowrap;
 }
@@ -816,6 +938,214 @@ body {
 }
 .social-link:hover { color: var(--accent); }
 .social-sep { color: var(--border); }
+
+/* ── Say Hello — dual phone keypad (Phase 02 style) ─────────── */
+.hello-phones-stage {
+  margin: clamp(1.5rem, 4vh, 2.5rem) auto clamp(2rem, 5vh, 3rem);
+  overflow: hidden;
+}
+
+.hello-phones-pair {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.75rem, 3vw, 2.5rem);
+  perspective: 1200px;
+}
+
+.hello-phone-shell {
+  --hello-phone-w: clamp(130px, 18vw, 220px);
+  width: var(--hello-phone-w);
+  height: calc(var(--hello-phone-w) * 1220 / 600);
+  filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.45));
+  flex-shrink: 0;
+}
+
+.hello-phone-frame {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  background-color: #0f1013;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  border-radius: 12%;
+  overflow: hidden;
+}
+
+.hello-keypad-screen {
+  position: absolute;
+  inset: 2.8% 3% 2.8%;
+  border-radius: 9%;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.hello-keypad-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.45em 0.55em 0.15em;
+  font-size: clamp(0.28rem, 0.55vw, 0.42rem);
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 600;
+}
+
+.hello-keypad-status-icons {
+  font-size: 0.9em;
+  letter-spacing: 0.05em;
+}
+
+.hello-keypad-display {
+  min-height: 2.4em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35em 0.5em 0.5em;
+  text-align: center;
+}
+
+.hello-keypad-display-text {
+  font-size: clamp(0.42rem, 0.85vw, 0.62rem);
+  font-weight: 500;
+  color: #fff;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  word-break: break-all;
+}
+
+.hello-keypad-display--email .hello-keypad-display-text {
+  font-size: clamp(0.32rem, 0.62vw, 0.48rem);
+}
+
+.hello-keypad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(0.25rem, 0.8vw, 0.55rem);
+  padding: 0 0.65em;
+  flex: 1;
+  align-content: center;
+}
+
+.hello-keypad-key {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #333336;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  cursor: default;
+  padding: 0;
+  line-height: 1;
+}
+
+.hello-keypad-digit {
+  font-size: clamp(0.55rem, 1.1vw, 0.85rem);
+  font-weight: 400;
+}
+
+.hello-keypad-letters {
+  font-size: clamp(0.18rem, 0.35vw, 0.28rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  margin-top: 0.15em;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.hello-keypad-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4em;
+  padding: 0.45em 0 0.35em;
+}
+
+.hello-keypad-call {
+  width: clamp(1.6rem, 3.2vw, 2.4rem);
+  height: clamp(1.6rem, 3.2vw, 2.4rem);
+  border-radius: 50%;
+  background: #34c759;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: transform 0.2s, filter 0.2s;
+}
+
+.hello-keypad-call svg {
+  width: 48%;
+  height: 48%;
+}
+
+.hello-keypad-call:hover {
+  transform: scale(1.06);
+  filter: brightness(1.08);
+}
+
+.hello-keypad-backspace {
+  width: clamp(0.9rem, 1.8vw, 1.35rem);
+  height: clamp(0.9rem, 1.8vw, 1.35rem);
+  color: rgba(255, 255, 255, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hello-keypad-backspace svg {
+  width: 100%;
+  height: 100%;
+}
+
+.hello-keypad-tabs {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  padding: 0.35em 0.2em 0.55em;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.hello-keypad-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15em;
+  font-size: clamp(0.16rem, 0.32vw, 0.24rem);
+  color: rgba(255, 255, 255, 0.45);
+  font-weight: 500;
+}
+
+.hello-keypad-tab svg {
+  width: clamp(0.45rem, 0.9vw, 0.65rem);
+  height: clamp(0.45rem, 0.9vw, 0.65rem);
+}
+
+.hello-keypad-tab--active {
+  color: #0a84ff;
+}
+
+@media (max-width: 640px) {
+  .hello-phones-pair {
+    gap: 0.5rem;
+  }
+
+  .hello-phone-shell {
+    --hello-phone-w: clamp(120px, 38vw, 170px);
+  }
+
+  .hello-keypad-tabs span:not(.hello-keypad-tab--active) {
+    font-size: 0;
+  }
+
+  .hello-keypad-tab--active {
+    font-size: clamp(0.16rem, 0.32vw, 0.24rem);
+  }
+}
 
 /* ═══════════════════════════════════════════════════════════════
    RESPONSIVE OVERRIDES
@@ -1824,7 +2154,7 @@ body {
 .sotrue-phone-mockup {
   position: relative;
   width: clamp(160px, 22vw, 240px);
-  aspect-ratio: 9 / 19.5;
+  aspect-ratio: 600 / 1220;
   border-radius: clamp(18px, 2.5vw, 28px);
   overflow: hidden;
   background: #000;
@@ -1837,6 +2167,8 @@ body {
 }
 
 .sotrue-screen-img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -1999,12 +2331,14 @@ body {
 }
 
 .sotrue-showcase--phone {
+  position: relative;
   flex: 1;
   min-height: 0;
   gap: 0;
   height: 100%;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
 }
 
 .sotrue-showcase-stage--phone {
@@ -2012,6 +2346,7 @@ body {
   display: block;
   min-height: 0;
   flex: 1;
+  height: 100%;
   overflow: hidden;
 }
 
@@ -2067,11 +2402,14 @@ body {
 }
 
 .sotrue-showcase-footer--phone {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
   flex-shrink: 0;
   padding: clamp(0.2rem, 0.6vw, 0.35rem) clamp(0.35rem, 1vw, 0.55rem) clamp(0.25rem, 0.8vw, 0.4rem);
-  background: rgba(0, 0, 0, 0.92);
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.96) 55%, rgba(0, 0, 0, 0.72) 100%);
   border-top: 1px solid rgba(255,255,255,0.06);
-  position: relative;
   z-index: 5;
 }
 
@@ -2137,7 +2475,11 @@ body {
   color: #fff;
 }
 
-/* ─── SoTrue open: ambient glow only — phone stays in place ─── */
+/* ─── SoTrue open: tall centered phone + side chalk callouts ─── */
+.phone-scene-sticky--sotrue {
+  --phone-w: clamp(140px, 22vw, 260px);
+}
+
 .phone-scene-sticky--sotrue .scene-glow {
   background: radial-gradient(
     ellipse 72% 58% at 50% 78%,
@@ -2148,13 +2490,72 @@ body {
 }
 
 .phones-anchor--sotrue-focus {
-  transform: translateZ(56px) rotateX(11deg) scale(1.12);
-  transform-style: preserve-3d;
+  transform: none;
   filter:
-    drop-shadow(0 52px 88px rgba(0, 0, 0, 0.72))
-    drop-shadow(0 18px 32px rgba(0, 0, 0, 0.48))
-    drop-shadow(0 0 64px rgba(108, 71, 255, 0.22));
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.55s ease;
+    drop-shadow(0 32px 64px rgba(0, 0, 0, 0.55))
+    drop-shadow(0 0 48px rgba(108, 71, 255, 0.18));
+  transition: filter 0.55s ease;
+}
+
+/* SoTrue tour — chalk callouts left/right of phone */
+.sotrue-side-callouts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 11;
+}
+
+.sotrue-side-callout {
+  position: absolute;
+  max-width: clamp(120px, 22vw, 260px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.sotrue-side-callout--left {
+  right: calc(50% + var(--phone-w) * 0.56 + clamp(0.5rem, 1.5vw, 1.25rem));
+  text-align: right;
+}
+
+.sotrue-side-callout--right {
+  left: calc(50% + var(--phone-w) * 0.56 + clamp(0.5rem, 1.5vw, 1.25rem));
+  text-align: left;
+}
+
+.sotrue-side-callout .sotrue-chalk-callout {
+  max-width: 100%;
+}
+
+.sotrue-side-callout .sotrue-chalk-brief {
+  font-size: clamp(1.05rem, 2vw, 1.55rem);
+}
+
+.sotrue-side-callout .sotrue-chalk-detail {
+  font-size: clamp(0.62rem, 0.95vw, 0.78rem);
+  color: rgba(200, 200, 215, 0.8);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
+}
+
+@media (max-width: 640px) {
+  .phone-scene-sticky--sotrue {
+    --phone-w: clamp(140px, 42vw, 220px);
+  }
+
+  .phones-anchor--sotrue-focus {
+    transform: none;
+  }
+
+  .sotrue-side-callout {
+    max-width: clamp(96px, 26vw, 150px);
+  }
+
+  .sotrue-side-callout .sotrue-chalk-brief {
+    font-size: clamp(0.95rem, 4.2vw, 1.2rem);
+  }
+
+  .sotrue-side-callout .sotrue-chalk-detail {
+    font-size: clamp(0.58rem, 3vw, 0.72rem);
+  }
 }
 
 /* Home screen chalk hints — Phase 03 icon row */
@@ -2194,34 +2595,3 @@ body {
   }
 }
 
-/* Chalk callouts — absolutely beside the phone, never shifting it */
-.sotrue-external-callout {
-  position: absolute;
-  top: 50%;
-  z-index: 10;
-  pointer-events: none;
-  max-width: clamp(120px, 22vw, 240px);
-  margin: 0;
-}
-
-.sotrue-external-callout--left {
-  right: calc(50% + var(--phone-w) * 0.56 + clamp(0.5rem, 1.5vw, 1.25rem));
-  transform: translateY(-50%);
-  text-align: right;
-}
-
-.sotrue-external-callout--right {
-  left: calc(50% + var(--phone-w) * 0.56 + clamp(0.5rem, 1.5vw, 1.25rem));
-  transform: translateY(-50%);
-  text-align: left;
-}
-
-@media (max-width: 640px) {
-  .sotrue-external-callout {
-    max-width: clamp(90px, 26vw, 140px);
-  }
-
-  .sotrue-external-callout .sotrue-chalk-detail {
-    display: none;
-  }
-}

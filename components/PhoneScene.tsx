@@ -595,20 +595,6 @@ export default function PhoneScene() {
 
           </div>{/* /phones-anchor */}
 
-          {isSoTrueAppOpen && soTrueSlide && soTrueScrollActive && (
-            <div
-              className={`sotrue-external-callout sotrue-external-callout--${soTrueSlide.side}`}
-            >
-              <AnimatePresence mode="wait">
-                <ChalkCallout
-                  key={`callout-${soTrueSlide.src}`}
-                  slide={soTrueSlide}
-                  side={soTrueSlide.side}
-                />
-              </AnimatePresence>
-            </div>
-          )}
-
           {!isSoTrueAppOpen && !activeIconMenu && (
             <motion.div
               className="home-chalk-hints"
@@ -622,6 +608,33 @@ export default function PhoneScene() {
                 <ChalkHint text="Tap to see what I've built" side="right" />
               </div>
             </motion.div>
+          )}
+
+          {isSoTrueAppOpen && soTrueSlide && (
+            <div className="sotrue-side-callouts" aria-hidden>
+              <div className="sotrue-side-callout sotrue-side-callout--left">
+                <AnimatePresence mode="wait">
+                  {soTrueSlide.side === "left" && (
+                    <ChalkCallout
+                      key={`callout-${soTrueSlide.src}`}
+                      slide={soTrueSlide}
+                      side="left"
+                    />
+                  )}
+                </AnimatePresence>
+              </div>
+              <div className="sotrue-side-callout sotrue-side-callout--right">
+                <AnimatePresence mode="wait">
+                  {soTrueSlide.side === "right" && (
+                    <ChalkCallout
+                      key={`callout-${soTrueSlide.src}`}
+                      slide={soTrueSlide}
+                      side="right"
+                    />
+                  )}
+                </AnimatePresence>
+              </div>
+            </div>
           )}
         </div>{/* /phone-stage */}
 

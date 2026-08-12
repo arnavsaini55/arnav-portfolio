@@ -3,7 +3,7 @@
 const CONTACT = [
   { label: "+91 7985989364", href: "tel:+917985989364" },
   { label: "arnavsaini.saini123@gmail.com", href: "mailto:arnavsaini.saini123@gmail.com" },
-  { label: "LinkedIn", href: "https://linkedin.com/in/arnav-saini" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/arnav-saini-2bb90023a/" },
   { label: "GitHub", href: "https://github.com/arnavsaini55" },
 ] as const;
 
@@ -13,9 +13,13 @@ const EXPERIENCE = [
     company: "SoTrue Technologies Pvt Ltd",
     location: "Delhi, India",
     period: "July 2025 – Present",
-    links: ["Google Play Store", "Apple App Store"],
+    downloads: "500+ downloads on Google Play",
+    links: [
+      { label: "Google Play Store", href: "https://play.google.com/store/apps/details?id=in.co.sotrue.app" },
+      { label: "Apple App Store", href: "https://apps.apple.com/in/app/sotrue-app/id6760991159" },
+    ],
     bullets: [
-      "Developed and shipped a production-grade cross-platform short-form video streaming application using React Native CLI and TypeScript, deployed on Google Play Store and Apple App Store.",
+      "Developed and shipped a production-grade cross-platform short-form video streaming application using React Native CLI and TypeScript, deployed on Google Play Store (500+ downloads) and Apple App Store.",
       "Engineered a high-performance reel-style video feed with HLS adaptive streaming, custom media playback, autoplay, video preloading, and optimized rendering.",
       "Built a real-time multi-user chat system using WebSockets with instant messaging, reliable synchronization, automatic reconnection, and scalable communication across Android and iOS.",
       "Implemented scalable architecture using Redux Toolkit, REST APIs, Firebase Cloud Messaging (FCM), and secure state management for production.",
@@ -107,8 +111,20 @@ export default function ResumeContent() {
             <p className="brutal-text">
               <strong>{job.company}</strong> · {job.location}
             </p>
+            {"downloads" in job && job.downloads && (
+              <p className="brutal-text brutal-muted">{job.downloads}</p>
+            )}
             {"links" in job && job.links && (
-              <p className="brutal-text brutal-muted">{job.links.join(" · ")}</p>
+              <p className="brutal-text brutal-muted">
+                {job.links.map((link, index) => (
+                  <span key={link.label}>
+                    {index > 0 && " · "}
+                    <a href={link.href} className="brutal-contact-link" target="_blank" rel="noreferrer">
+                      {link.label}
+                    </a>
+                  </span>
+                ))}
+              </p>
             )}
             <ul className="brutal-bullet-list">
               {job.bullets.map((bullet) => (
