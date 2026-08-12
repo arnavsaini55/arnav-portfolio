@@ -844,18 +844,27 @@ body {
 
 /* Override app-open-screen base for brutal variant */
 .app-open-screen.brutal-screen {
+  position: absolute;
+  inset: 2.8% 3% 2.8%;
   background: #f5f0e8;
   color: #111;
   border: 2px solid #111;
   box-shadow: inset 0 0 0 1px #111;
   display: flex;
   flex-direction: column;
-  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  z-index: 11;
+}
+
+.app-open-screen.brutal-screen .app-status-bar {
+  flex-shrink: 0;
 }
 
 /* Scrollable content area inside the phone */
 .brutal-phone-viewport {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
   overflow-x: hidden;
   padding: clamp(0.35rem, 1vw, 0.65rem);
@@ -865,7 +874,11 @@ body {
   scrollbar-width: thin;
   scrollbar-color: #111 #f5f0e8;
   /* push content below the explore buttons */
-  padding-top: clamp(1.8rem, 4.5vw, 2.8rem);
+  padding-top: clamp(0.5rem, 1.2vw, 0.85rem);
+  padding-bottom: clamp(1.6rem, 3.5vw, 2.2rem);
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
 }
 
 .brutal-phone-viewport::-webkit-scrollbar { width: 3px; }
@@ -876,11 +889,12 @@ body {
 .brutal-explore-controls {
   position: absolute;
   top: clamp(1.6rem, 3.5vw, 2.2rem); /* below status bar */
-  right: clamp(0.2rem, 0.6vw, 0.4rem);
-  z-index: 30;
+  right: clamp(0.35rem, 0.8vw, 0.55rem);
+  z-index: 40;
   display: flex;
   flex-direction: column;
   gap: clamp(0.15rem, 0.35vw, 0.25rem);
+  pointer-events: auto;
 }
 
 .brutal-explore-btn {
@@ -912,6 +926,38 @@ body {
 .brutal-explore-btn:active {
   transform: translate(1px, 1px);
   box-shadow: 1px 1px 0 #111;
+}
+
+/* In-phone scroll hint (Phase 04) */
+.brutal-scroll-hint {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.2rem, 0.5vw, 0.35rem);
+  padding: clamp(0.35rem, 0.9vw, 0.55rem) clamp(0.4rem, 1vw, 0.65rem);
+  background: linear-gradient(to top, rgba(245, 240, 232, 0.98) 55%, rgba(245, 240, 232, 0));
+  pointer-events: none;
+}
+
+.brutal-scroll-hint-text {
+  font-family: var(--font-mono);
+  font-size: clamp(0.28rem, 0.55vw, 0.38rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #111;
+  white-space: nowrap;
+}
+
+.brutal-scroll-hint-divider {
+  font-size: clamp(0.28rem, 0.55vw, 0.38rem);
+  color: #e85d3a;
+  font-weight: 900;
 }
 
 /* ─── Handwritten "Full Screen" button (upper right of scene) ─── */
@@ -1133,6 +1179,75 @@ body {
 .brutal-text.font-bold { font-weight: 800; }
 .brutal-text.text-center { text-align: center; }
 
+.brutal-muted {
+  color: #666;
+  font-size: clamp(0.28rem, 0.6vw, 0.52rem);
+}
+
+.brutal-contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(0.15rem, 0.4vw, 0.35rem);
+  margin-top: clamp(0.2rem, 0.5vw, 0.35rem);
+}
+
+.brutal-contact-link {
+  font-family: var(--font-mono);
+  font-size: clamp(0.22rem, 0.48vw, 0.4rem);
+  font-weight: 700;
+  color: #111;
+  text-decoration: none;
+  border-bottom: 1px solid #e85d3a;
+  line-height: 1.3;
+}
+
+.brutal-contact-link:hover {
+  color: #e85d3a;
+}
+
+.brutal-entry {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.12rem, 0.35vw, 0.25rem);
+  margin-bottom: clamp(0.25rem, 0.6vw, 0.45rem);
+}
+
+.brutal-entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.25rem;
+}
+
+.brutal-entry-title {
+  font-family: var(--font-sans);
+  font-size: clamp(0.34rem, 0.72vw, 0.62rem);
+  font-weight: 800;
+  color: #111;
+  line-height: 1.2;
+}
+
+.brutal-entry-period {
+  font-family: var(--font-mono);
+  font-size: clamp(0.22rem, 0.48vw, 0.4rem);
+  font-weight: 700;
+  color: #e85d3a;
+  white-space: nowrap;
+}
+
+.brutal-bullet-list {
+  margin: 0;
+  padding-left: clamp(0.45rem, 1vw, 0.75rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.1rem, 0.3vw, 0.2rem);
+}
+
+.brutal-bullet-list li {
+  list-style: disc;
+}
+
 /* ─── Skill Tags ─── */
 .brutal-tag-container {
   display: flex;
@@ -1316,10 +1431,10 @@ body {
   align-items: center;
   justify-content: center;
   background: linear-gradient(135deg, #6c47ff 0%, #c84aff 55%, #ff6a8e 100%);
-  border-radius: 22%;
+  border-radius: 20%;
   width: 100%;
   height: 100%;
-  box-shadow: 0 2px 8px rgba(108, 71, 255, 0.55);
+  box-shadow: 0 4px 10px rgba(108, 71, 255, 0.45);
   transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
 
@@ -1639,4 +1754,474 @@ body {
   color: rgba(220,220,240,0.85);
   margin: 0;
   font-style: italic;
+}
+
+/* ─── SoTrue Interactive Showcase ─── */
+.sotrue-modal-window--showcase {
+  width: min(960px, 96vw);
+  max-height: 92vh;
+}
+
+.sotrue-modal-content--showcase {
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+  overflow: hidden;
+}
+
+.sotrue-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.75rem, 1.5vw, 1.25rem);
+  min-height: 0;
+}
+
+.sotrue-showcase-header {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 1.5vw, 1.25rem);
+}
+
+.sotrue-showcase-hint {
+  font-family: 'Caveat', 'Segoe Script', cursive;
+  font-size: clamp(0.85rem, 1.4vw, 1rem);
+  color: rgba(232, 93, 58, 0.85);
+  text-align: center;
+  margin: 0;
+  transform: rotate(-1deg);
+}
+
+.sotrue-showcase-stage {
+  display: grid;
+  grid-template-columns: minmax(44px, 56px) 1fr minmax(44px, 56px);
+  align-items: center;
+  gap: clamp(0.25rem, 1vw, 0.75rem);
+  min-height: clamp(320px, 52vh, 520px);
+}
+
+.sotrue-showcase-center {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  min-height: inherit;
+  width: 100%;
+}
+
+.sotrue-showcase-callout-slot {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.sotrue-showcase-callout-slot--left {
+  justify-content: flex-end;
+}
+
+.sotrue-showcase-callout-slot--right {
+  justify-content: flex-start;
+}
+
+.sotrue-phone-mockup {
+  position: relative;
+  width: clamp(160px, 22vw, 240px);
+  aspect-ratio: 9 / 19.5;
+  border-radius: clamp(18px, 2.5vw, 28px);
+  overflow: hidden;
+  background: #000;
+  box-shadow:
+    0 0 0 2px rgba(255,255,255,0.08),
+    0 16px 48px rgba(0,0,0,0.6),
+    0 0 40px rgba(108, 71, 255, 0.15);
+  z-index: 2;
+  flex-shrink: 0;
+}
+
+.sotrue-screen-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.sotrue-nav-zone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: rgba(255,255,255,0.35);
+  transition: color 0.2s, background 0.2s;
+  border-radius: 12px;
+  padding: 0;
+}
+
+.sotrue-nav-zone:hover {
+  color: rgba(255,255,255,0.9);
+  background: rgba(108, 71, 255, 0.1);
+}
+
+.sotrue-nav-chevron {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1;
+  font-weight: 300;
+  user-select: none;
+}
+
+.sotrue-chalk-callout {
+  position: relative;
+  z-index: 3;
+  max-width: clamp(140px, 28vw, 260px);
+  pointer-events: none;
+}
+
+.sotrue-chalk-callout--left {
+  text-align: left;
+}
+
+.sotrue-chalk-callout--right {
+  text-align: right;
+}
+
+.sotrue-chalk-brief {
+  font-family: 'Caveat', 'Segoe Script', cursive;
+  font-size: clamp(1.1rem, 2.2vw, 1.65rem);
+  font-weight: 700;
+  color: #f5f0e8;
+  margin: 0 0 0.15rem;
+  line-height: 1.15;
+  text-shadow: 0 1px 6px rgba(0,0,0,0.7);
+  transform: rotate(-2deg);
+}
+
+.sotrue-chalk-callout--right .sotrue-chalk-brief {
+  transform: rotate(2deg);
+}
+
+.sotrue-chalk-arrow {
+  width: clamp(56px, 10vw, 80px);
+  height: auto;
+  color: rgba(245, 240, 232, 0.92);
+  filter: drop-shadow(0 1px 3px rgba(0,0,0,0.5));
+  margin: 0.1rem 0 0.25rem;
+}
+
+.sotrue-chalk-callout--right .sotrue-chalk-arrow {
+  margin-left: auto;
+}
+
+.sotrue-chalk-arrow--left {
+  transform: scaleX(-1);
+}
+
+.sotrue-chalk-detail {
+  font-family: var(--font-sans);
+  font-size: clamp(0.62rem, 0.95vw, 0.78rem);
+  line-height: 1.45;
+  color: rgba(200, 200, 215, 0.75);
+  margin: 0;
+}
+
+.sotrue-showcase-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.sotrue-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  background: rgba(255,255,255,0.2);
+  transition: background 0.2s, transform 0.2s;
+}
+
+.sotrue-dot:hover {
+  background: rgba(108, 71, 255, 0.5);
+}
+
+.sotrue-dot--active {
+  background: #6c47ff;
+  transform: scale(1.25);
+}
+
+.sotrue-showcase-counter {
+  font-family: var(--font-mono);
+  font-size: clamp(0.6rem, 0.9vw, 0.72rem);
+  color: rgba(200, 74, 255, 0.7);
+  text-align: center;
+  letter-spacing: 0.12em;
+}
+
+@media (max-width: 640px) {
+  .sotrue-showcase-stage {
+    grid-template-columns: 36px 1fr 36px;
+    min-height: clamp(280px, 48vh, 420px);
+  }
+
+  .sotrue-chalk-callout {
+    max-width: clamp(100px, 24vw, 160px);
+  }
+
+  .sotrue-chalk-detail {
+    display: none;
+  }
+
+  .sotrue-phone-mockup {
+    width: clamp(130px, 38vw, 180px);
+  }
+}
+
+/* ─── SoTrue inside phone screen ─── */
+.sotrue-screen {
+  z-index: 12;
+  background: #000;
+  border: none;
+  box-shadow: none;
+  inset: 2.8% 3% 2.8%;
+}
+
+.sotrue-inphone-viewport {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.sotrue-showcase--phone {
+  flex: 1;
+  min-height: 0;
+  gap: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.sotrue-showcase-stage--phone {
+  position: relative;
+  display: block;
+  min-height: 0;
+  flex: 1;
+  overflow: hidden;
+}
+
+.sotrue-showcase-center--phone {
+  position: relative;
+  display: block;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.sotrue-inphone-screen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #000;
+}
+
+.sotrue-inphone-screen .sotrue-screen-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.sotrue-nav-zone--phone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 28%;
+  z-index: 4;
+  background: transparent;
+  opacity: 0;
+  transition: opacity 0.2s;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.sotrue-nav-zone--phone-left {
+  left: 0;
+}
+
+.sotrue-nav-zone--phone-right {
+  right: 0;
+}
+
+.sotrue-showcase--phone:hover .sotrue-nav-zone--phone {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.sotrue-showcase-footer--phone {
+  flex-shrink: 0;
+  padding: clamp(0.2rem, 0.6vw, 0.35rem) clamp(0.35rem, 1vw, 0.55rem) clamp(0.25rem, 0.8vw, 0.4rem);
+  background: rgba(0, 0, 0, 0.92);
+  border-top: 1px solid rgba(255,255,255,0.06);
+  position: relative;
+  z-index: 5;
+}
+
+.sotrue-showcase-footer--phone .sotrue-showcase-dots {
+  gap: 0.3rem;
+}
+
+.sotrue-showcase-footer--phone .sotrue-dot {
+  width: 5px;
+  height: 5px;
+}
+
+.sotrue-showcase-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.2rem;
+}
+
+.sotrue-showcase-footer--phone .sotrue-showcase-counter {
+  font-size: clamp(0.45rem, 0.7vw, 0.55rem);
+  text-align: left;
+}
+
+.sotrue-inphone-actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.25rem, 0.6vw, 0.4rem);
+}
+
+.sotrue-inphone-fullscreen-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transform: rotate(-2deg);
+}
+
+.sotrue-inphone-fullscreen-btn .handwritten-text {
+  font-size: clamp(0.42rem, 0.75vw, 0.55rem);
+  text-decoration-thickness: 1px;
+}
+
+.sotrue-inphone-close-btn {
+  width: clamp(14px, 2vw, 18px);
+  height: clamp(14px, 2vw, 18px);
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.7);
+  font-size: clamp(0.4rem, 0.65vw, 0.5rem);
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: background 0.15s, color 0.15s;
+}
+
+.sotrue-inphone-close-btn:hover {
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+}
+
+/* ─── SoTrue open: ambient glow only — phone stays in place ─── */
+.phone-scene-sticky--sotrue .scene-glow {
+  background: radial-gradient(
+    ellipse 72% 58% at 50% 78%,
+    rgba(232, 93, 58, 0.24) 0%,
+    rgba(108, 71, 255, 0.1) 42%,
+    transparent 74%
+  );
+}
+
+.phones-anchor--sotrue-focus {
+  transform: translateZ(56px) rotateX(11deg) scale(1.12);
+  transform-style: preserve-3d;
+  filter:
+    drop-shadow(0 52px 88px rgba(0, 0, 0, 0.72))
+    drop-shadow(0 18px 32px rgba(0, 0, 0, 0.48))
+    drop-shadow(0 0 64px rgba(108, 71, 255, 0.22));
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.55s ease;
+}
+
+/* Home screen chalk hints — Phase 03 icon row */
+.home-chalk-hints {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.home-chalk-hint {
+  position: absolute;
+  max-width: clamp(110px, 20vw, 210px);
+}
+
+.home-chalk-hint--arnav {
+  right: calc(50% + var(--phone-w) * 0.56 + clamp(0.35rem, 1.2vw, 1rem));
+  top: 42%;
+  transform: translateY(-50%);
+  text-align: right;
+}
+
+.home-chalk-hint--sotrue {
+  left: calc(50% + var(--phone-w) * 0.56 + clamp(0.35rem, 1.2vw, 1rem));
+  top: 42%;
+  transform: translateY(-50%);
+  text-align: left;
+}
+
+@media (max-width: 640px) {
+  .home-chalk-hint {
+    max-width: clamp(88px, 24vw, 130px);
+  }
+
+  .home-chalk-hint .sotrue-chalk-brief {
+    font-size: clamp(0.95rem, 4.2vw, 1.15rem);
+  }
+}
+
+/* Chalk callouts — absolutely beside the phone, never shifting it */
+.sotrue-external-callout {
+  position: absolute;
+  top: 50%;
+  z-index: 10;
+  pointer-events: none;
+  max-width: clamp(120px, 22vw, 240px);
+  margin: 0;
+}
+
+.sotrue-external-callout--left {
+  right: calc(50% + var(--phone-w) * 0.56 + clamp(0.5rem, 1.5vw, 1.25rem));
+  transform: translateY(-50%);
+  text-align: right;
+}
+
+.sotrue-external-callout--right {
+  left: calc(50% + var(--phone-w) * 0.56 + clamp(0.5rem, 1.5vw, 1.25rem));
+  transform: translateY(-50%);
+  text-align: left;
+}
+
+@media (max-width: 640px) {
+  .sotrue-external-callout {
+    max-width: clamp(90px, 26vw, 140px);
+  }
+
+  .sotrue-external-callout .sotrue-chalk-detail {
+    display: none;
+  }
 }
