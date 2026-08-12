@@ -1217,21 +1217,195 @@ body {
   flex-shrink: 0;
 }
 
+/* ── Hello Phones — Responsive ──────────────────────────────── */
+
+/* Tablet (≤ 900px): bump up phone width slightly for mid-size screens */
+@media (max-width: 900px) {
+  .hello-phone-shell {
+    --hello-phone-w: clamp(140px, 20vw, 200px);
+  }
+
+  .hello-keypad-status {
+    font-size: clamp(0.3rem, 0.65vw, 0.44rem);
+  }
+
+  .hello-keypad-digit {
+    font-size: clamp(0.6rem, 1.3vw, 0.9rem);
+  }
+
+  .hello-keypad-display-text {
+    font-size: clamp(0.46rem, 0.95vw, 0.66rem);
+  }
+
+  .hello-keypad-display--email .hello-keypad-display-text {
+    font-size: clamp(0.35rem, 0.7vw, 0.5rem);
+  }
+
+  .hello-keypad-tab {
+    font-size: clamp(0.18rem, 0.38vw, 0.28rem);
+  }
+
+  .hello-keypad-tab svg {
+    width: clamp(0.5rem, 1vw, 0.7rem);
+    height: clamp(0.5rem, 1vw, 0.7rem);
+  }
+}
+
+/* Mobile (≤ 640px): side-by-side with tighter gap, font sizes scale by vw */
 @media (max-width: 640px) {
   .hello-phones-pair {
-    gap: 0.5rem;
+    gap: clamp(0.35rem, 2vw, 0.75rem);
+    align-items: flex-start;
   }
 
   .hello-phone-shell {
-    --hello-phone-w: clamp(120px, 38vw, 170px);
+    --hello-phone-w: clamp(130px, 42vw, 190px);
   }
 
+  .hello-keypad-status {
+    font-size: clamp(0.3rem, 0.8vw, 0.4rem);
+    padding: 0.4em 0.5em 0.1em;
+  }
+
+  .hello-keypad-display-text {
+    font-size: clamp(0.44rem, 1.15vw, 0.6rem);
+  }
+
+  .hello-keypad-display--email .hello-keypad-display-text {
+    font-size: clamp(0.3rem, 0.8vw, 0.42rem);
+  }
+
+  .hello-keypad-digit {
+    font-size: clamp(0.6rem, 1.5vw, 0.82rem);
+  }
+
+  .hello-keypad-letters {
+    font-size: clamp(0.18rem, 0.45vw, 0.26rem);
+  }
+
+  .hello-keypad-grid {
+    gap: clamp(0.2rem, 0.6vw, 0.4rem);
+    padding: 0 0.5em;
+  }
+
+  .hello-keypad-call {
+    width: clamp(1.5rem, 4vw, 2rem);
+    height: clamp(1.5rem, 4vw, 2rem);
+  }
+
+  .hello-keypad-copy-btn {
+    width: clamp(1rem, 2.6vw, 1.4rem);
+    height: clamp(1rem, 2.6vw, 1.4rem);
+  }
+
+  .hello-keypad-tab {
+    font-size: clamp(0.14rem, 0.38vw, 0.22rem);
+  }
+
+  .hello-keypad-tab svg {
+    width: clamp(0.42rem, 1.1vw, 0.62rem);
+    height: clamp(0.42rem, 1.1vw, 0.62rem);
+  }
+
+  /* Hide labels on non-active tabs to save space */
   .hello-keypad-tabs span:not(.hello-keypad-tab--active) {
     font-size: 0;
   }
 
   .hello-keypad-tab--active {
-    font-size: clamp(0.16rem, 0.32vw, 0.24rem);
+    font-size: clamp(0.14rem, 0.38vw, 0.22rem);
+  }
+}
+
+/* Small mobile (≤ 480px): stack phones vertically, show one at a time feel */
+@media (max-width: 480px) {
+  .hello-phones-stage {
+    margin: clamp(1rem, 3vh, 1.75rem) auto clamp(1.25rem, 3.5vh, 2rem);
+  }
+
+  .hello-phones-pair {
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(0.6rem, 2.5vh, 1.1rem);
+  }
+
+  .hello-phone-shell {
+    --hello-phone-w: clamp(150px, 62vw, 220px);
+  }
+
+  .hello-keypad-status {
+    font-size: clamp(0.36rem, 1vw, 0.48rem);
+  }
+
+  .hello-keypad-display-text {
+    font-size: clamp(0.52rem, 1.5vw, 0.7rem);
+  }
+
+  .hello-keypad-display--email .hello-keypad-display-text {
+    font-size: clamp(0.38rem, 1.1vw, 0.52rem);
+  }
+
+  .hello-keypad-digit {
+    font-size: clamp(0.72rem, 2vw, 0.95rem);
+  }
+
+  .hello-keypad-letters {
+    font-size: clamp(0.2rem, 0.6vw, 0.3rem);
+  }
+
+  .hello-keypad-grid {
+    gap: clamp(0.3rem, 1vw, 0.5rem);
+    padding: 0 0.6em;
+  }
+
+  .hello-keypad-call {
+    width: clamp(1.8rem, 5vw, 2.4rem);
+    height: clamp(1.8rem, 5vw, 2.4rem);
+  }
+
+  .hello-keypad-copy-btn {
+    width: clamp(1.2rem, 3.2vw, 1.6rem);
+    height: clamp(1.2rem, 3.2vw, 1.6rem);
+  }
+
+  .hello-keypad-tab {
+    font-size: clamp(0.18rem, 0.55vw, 0.26rem);
+  }
+
+  .hello-keypad-tab svg {
+    width: clamp(0.5rem, 1.4vw, 0.72rem);
+    height: clamp(0.5rem, 1.4vw, 0.72rem);
+  }
+
+  .hello-keypad-tabs span:not(.hello-keypad-tab--active) {
+    font-size: clamp(0.18rem, 0.55vw, 0.26rem);
+  }
+
+  .hello-copy-toast {
+    font-size: clamp(0.72rem, 2vw, 0.85rem);
+  }
+}
+
+/* Very small (≤ 360px): hard cap so nothing overflows */
+@media (max-width: 360px) {
+  .hello-phone-shell {
+    --hello-phone-w: clamp(130px, 78vw, 160px);
+  }
+
+  .hello-keypad-status {
+    font-size: 0.4rem;
+  }
+
+  .hello-keypad-display-text {
+    font-size: 0.6rem;
+  }
+
+  .hello-keypad-display--email .hello-keypad-display-text {
+    font-size: 0.44rem;
+  }
+
+  .hello-keypad-digit {
+    font-size: 0.82rem;
   }
 }
 

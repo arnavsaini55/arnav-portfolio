@@ -114,7 +114,7 @@ export default function WorkAndCTA() {
               download
               className="btn-ghost"
             >
-              Download résumé ↓
+              Download Resume ↓
             </a>
           </div>
 
