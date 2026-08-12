@@ -89,7 +89,7 @@ export default function ResumeContent() {
         <div className="brutal-entry">
           <div className="brutal-entry-head">
             <h3 className="brutal-entry-title">ABES Engineering College</h3>
-            <span className="brutal-entry-period">Aug 2021 – Sep 2025</span>
+            <span className="brutal-entry-period">Aug 2021 – July 2025</span>
           </div>
           <p className="brutal-text">Bachelor of Technology (B.Tech) in Computer Science Engineering</p>
           <p className="brutal-text brutal-muted">Ghaziabad, India</p>
