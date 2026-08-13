@@ -7,9 +7,11 @@ const experience = [
     location: "Delhi, India",
     period: "July 2025 – Present",
     highlights: [
-      "Shipped a production-grade cross-platform short-form video app on Google Play and the App Store with React Native CLI and TypeScript.",
-      "Built a high-performance reel feed with HLS adaptive streaming, custom playback, autoplay, and video preloading.",
-      "Engineered real-time multi-user chat over WebSockets with reliable sync and automatic reconnection across Android and iOS.",
+      "Architected a full-stack social-OTT mobile application combining short-form video, group chat, and social profiles using React Native CLI and TypeScript, deployed on Google Play Store and Apple App Store with 500+ downloads and 450–470 daily active users.",
+      "Built scalable group chat infrastructure supporting real-time messaging and media sharing across rooms of 15–20+ concurrent users using WebSockets, with automatic reconnection and reliable message synchronization across Android and iOS.",
+      "Re-engineered the media player using React Native Turbo Modules to migrate off deprecated native bridge dependencies and eliminate recurring production crashes, designing a custom decoupled overlay control system to isolate gesture, haptic, and playback logic.",
+      "Implemented gesture-driven playback control detecting partial swipe gestures (10–14% threshold) to auto-pause video mid-scroll and prevent audio leakage, alongside native connectivity detection via Android Manifest to gracefully degrade chat and playback under poor network conditions.",
+      "Collaborated cross-functionally with backend and product teams to ship features across a full mobile release cycle, from architecture design through Play Store/App Store submission, including camera-based profile capture, chat templates, and a UGC engagement layer."
     ],
     accent: "#e85d3a",
   },
@@ -19,9 +21,9 @@ const experience = [
     location: "Remote",
     period: "March 2024 – Jun 2024",
     highlights: [
-      "Developed responsive web applications with modern frontend tooling and REST API integration.",
-      "Built a music streaming web app leveraging external APIs for content retrieval and playback.",
-      "Collaborated in an agile team on UI development, API integration, and performance optimization.",
+      "Developed responsive web applications using modern frontend technologies and integrated REST APIs.",
+      "Built a music streaming web application leveraging external APIs for content retrieval and playback.",
+      "Collaborated in an agile environment, focusing on UI development, API integration, and performance optimization."
     ],
     accent: "#7c3aed",
   },

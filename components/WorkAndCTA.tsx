@@ -52,6 +52,19 @@ export default function WorkAndCTA() {
           <WorkExperience />
         </motion.div>
 
+        {/* Projects header */}
+        <motion.div
+          className="work-header"
+          style={{ marginTop: "4rem", marginBottom: "2rem" }}
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.6 }}
+        >
+          <span className="work-eyebrow">Featured Works</span>
+          <h2 className="work-title">Projects I am proud of</h2>
+        </motion.div>
+
         {/* Project cards */}
         <div className="project-grid">
           {projects.map((project, i) => (
@@ -133,7 +146,7 @@ export default function WorkAndCTA() {
             </a>
             <span className="social-sep">·</span>
             <a
-              href="https://linkedin.com/in/arnavsaini"
+              href="https://www.linkedin.com/in/arnav-saini-2bb90023a/"
               target="_blank"
               rel="noopener noreferrer"
               className="social-link"

@@ -303,15 +303,18 @@ export default function PhoneScene() {
           </>
         )}
 
-        {/* Handwritten Fullscreen Note */}
         <motion.button
           className="handwritten-fullscreen-btn"
           style={{ opacity: handwrittenBtnOpacity }}
           onClick={() => {
-            setIsLandscapeAnimating(true);
-            setTimeout(() => {
-              setIsLandscapeActive(true);
-            }, 800); // match duration of rotation
+            if (window.innerWidth < 768) {
+              setOpenModal("about");
+            } else {
+              setIsLandscapeAnimating(true);
+              setTimeout(() => {
+                setIsLandscapeActive(true);
+              }, 800); // match duration of rotation
+            }
           }}
           whileHover={{ scale: 1.05, rotate: -2 }}
           whileTap={{ scale: 0.95 }}
@@ -376,8 +379,12 @@ export default function PhoneScene() {
                       whileTap={{ scale: 0.88 }}
                       onClick={(e) => {
                         e.stopPropagation();
-                        setIsLandscapeAnimating(true);
-                        setTimeout(() => setIsLandscapeActive(true), 800);
+                        if (window.innerWidth < 768) {
+                          setOpenModal("about");
+                        } else {
+                          setIsLandscapeAnimating(true);
+                          setTimeout(() => setIsLandscapeActive(true), 800);
+                        }
                       }}
                       style={{ cursor: "pointer" }}
                     >

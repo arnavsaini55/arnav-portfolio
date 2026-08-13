@@ -138,7 +138,7 @@ export default function ResumeContent() {
       </div>
 
       <div className="brutal-section">
-        <h2 className="brutal-sec-title">Projects</h2>
+        <h2 className="brutal-sec-title">Projects I am proud of</h2>
         {PROJECTS.map((project) => (
           <div key={project.title} className="brutal-card">
             <h4 className="brutal-card-title">{project.title}</h4>
